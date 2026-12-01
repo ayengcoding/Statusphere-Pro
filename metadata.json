@@ -1,6 +1,0 @@
-{
-  "name": "Statusphere LCT40 Cell Filter & Mechanical Alerts",
-  "description": "Chrome Manifest V3 Extension for Analog Devices Statusphere: modular content scripts, Cell 1–8 filtering, mechanical waiting alerts, RTJ badges, 12h shift telemetry, and companion simulator.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
