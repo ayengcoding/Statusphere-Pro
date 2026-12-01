@@ -38,7 +38,9 @@ import {
   Users,
   Palette,
   Bell,
-  Search
+  Search,
+  Globe,
+  UploadCloud
 } from 'lucide-react';
 
 interface ExtFile {
@@ -305,7 +307,7 @@ const INITIAL_TESTER_ROWS: TesterRow[] = [
 ];
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'package' | 'simulator' | 'history' | 'soundboard'>('package');
+  const [activeTab, setActiveTab] = useState<'package' | 'simulator' | 'history' | 'soundboard' | 'github'>('package');
   const [selectedFile, setSelectedFile] = useState<string>('manifest.json');
   const [fileContent, setFileContent] = useState<string>('');
   const [isLoadingFile, setIsLoadingFile] = useState<boolean>(false);
@@ -549,6 +551,17 @@ export default function App() {
             >
               <Volume2 className="w-4 h-4" />
               <span>Soundboard</span>
+            </button>
+            <button
+              onClick={() => setActiveTab('github')}
+              className={`px-3.5 py-1.5 text-sm font-medium rounded-lg transition-all flex items-center gap-1.5 ${
+                activeTab === 'github'
+                  ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/30'
+                  : 'text-slate-300 hover:text-white hover:bg-slate-800'
+              }`}
+            >
+              <Globe className="w-4 h-4 text-emerald-400" />
+              <span>Publish without CMD</span>
             </button>
           </div>
         </div>
@@ -1356,7 +1369,203 @@ export default function App() {
           </div>
         )}
 
-        {/* SCHEDULE MANAGER MODAL (Simulated) */}
+        {/* TAB 5: PUBLISH TO GITHUB PAGES WITHOUT CMD */}
+        {activeTab === 'github' && (
+          <div className="space-y-6 animate-in fade-in duration-200">
+            {/* Top Overview Banner */}
+            <div className="bg-gradient-to-r from-emerald-950/80 via-slate-900 to-emerald-950/80 border border-emerald-500/40 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
+              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2">
+                    <span className="p-2 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                      <Globe className="w-5 h-5" />
+                    </span>
+                    <h2 className="text-lg font-bold text-emerald-200">
+                      Publish to GitHub Pages (100% In Browser — No CMD Required)
+                    </h2>
+                  </div>
+                  <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">
+                    Since you cannot use the command line (cmd) on your current computer, you can publish directly through the GitHub web interface in your browser. We've pre-compiled all HTML, CSS, JavaScript, and extension files for you.
+                  </p>
+                  <div className="flex items-center gap-2 text-xs font-mono text-emerald-300 pt-1">
+                    <span>Your Live URL will be:</span>
+                    <a
+                      href="https://ayengcoding.github.io/Statusphere-Pro/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-black/50 px-2 py-0.5 rounded underline hover:text-emerald-200 flex items-center gap-1"
+                    >
+                      <span>https://ayengcoding.github.io/Statusphere-Pro/</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
+                </div>
+
+                <div className="shrink-0 w-full md:w-auto flex flex-col gap-2">
+                  <a
+                    href="/downloads/docs-folder-for-github.zip"
+                    download="docs-folder-for-github.zip"
+                    className="w-full md:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Download "docs" Folder (.ZIP)</span>
+                  </a>
+                  <p className="text-[11px] text-center text-emerald-300 font-medium">
+                    ✓ Recommended: matches your <code className="bg-black/40 px-1 rounded">/docs</code> setting in GitHub!
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Step-by-Step Visual Walkthrough Matching Their Screen */}
+            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
+              <div className="border-b border-slate-800 pb-3">
+                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                  <UploadCloud className="w-5 h-5 text-emerald-400" />
+                  <span>3 Simple Steps in Your Web Browser (No Terminal / No Git Commands)</span>
+                </h3>
+                <p className="text-xs text-slate-400 mt-1">
+                  Follow these steps directly on your open tab (<code className="text-cyan-300 font-mono text-[11px]">github.com/ayengcoding/Statusphere-Pro</code>)
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {/* STEP 1 */}
+                <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-5 space-y-3 relative">
+                  <div className="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center justify-center font-bold text-sm">
+                    1
+                  </div>
+                  <h4 className="font-bold text-sm text-white">Change Source to "Deploy from a branch"</h4>
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    On the Settings → Pages screen from your screenshot:
+                  </p>
+                  <ul className="text-xs text-slate-400 space-y-1.5 list-disc list-inside">
+                    <li>
+                      Click the <strong className="text-slate-200">Source</strong> dropdown (where it currently says <em>"GitHub Actions"</em>).
+                    </li>
+                    <li>
+                      Select <strong className="text-emerald-300">"Deploy from a branch"</strong>.
+                    </li>
+                    <li>
+                      Choose Branch: <strong className="text-slate-200">main</strong> and Folder: <strong className="text-slate-200">/ (root)</strong>.
+                    </li>
+                    <li>
+                      Click the <strong className="text-slate-200">Save</strong> button.
+                    </li>
+                  </ul>
+                </div>
+
+                {/* STEP 2 */}
+                <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-5 space-y-3 relative">
+                  <div className="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center justify-center font-bold text-sm">
+                    2
+                  </div>
+                  <h4 className="font-bold text-sm text-white">Upload Pre-Built Files via Browser</h4>
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    Download and extract the pre-built ZIP above on your PC, then:
+                  </p>
+                  <ul className="text-xs text-slate-400 space-y-1.5 list-disc list-inside">
+                    <li>
+                      Click the <strong className="text-slate-200">&lt;&gt; Code</strong> tab at the top-left of GitHub.
+                    </li>
+                    <li>
+                      Click <strong className="text-slate-200">Add file</strong> → <strong className="text-emerald-300">Upload files</strong>.
+                    </li>
+                    <li>
+                      Drag & drop <code className="text-cyan-300 font-mono text-[10px]">index.html</code>, the <code className="text-cyan-300 font-mono text-[10px]">assets</code> folder, and <code className="text-cyan-300 font-mono text-[10px]">extension</code> folder.
+                    </li>
+                    <li>
+                      Scroll down and click the green <strong className="text-emerald-300">"Commit changes"</strong> button.
+                    </li>
+                  </ul>
+                </div>
+
+                {/* STEP 3 */}
+                <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-5 space-y-3 relative">
+                  <div className="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center justify-center font-bold text-sm">
+                    3
+                  </div>
+                  <h4 className="font-bold text-sm text-white">Your Site is Published!</h4>
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    GitHub Pages takes about 30–60 seconds to process the uploaded files.
+                  </p>
+                  <div className="p-3 bg-slate-900 rounded-lg border border-slate-800 text-xs text-slate-300 space-y-1">
+                    <span className="text-slate-400 block">Your site is live at:</span>
+                    <span className="font-mono text-emerald-300 font-bold break-all">
+                      https://ayengcoding.github.io/Statusphere-Pro/
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-slate-400">
+                    Anyone can open this link to use the Statusphere Simulator and download the extension!
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Alternative: If keeping GitHub Actions */}
+            <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-3">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h4 className="font-bold text-xs uppercase tracking-wider text-slate-300">
+                    Alternative: Keeping "GitHub Actions" Source
+                  </h4>
+                  <p className="text-xs text-slate-400">
+                    If you prefer keeping Source as "GitHub Actions", in your screenshot click <strong className="text-cyan-400">"create your own"</strong>, then paste this workflow YAML:
+                  </p>
+                </div>
+                <button
+                  onClick={() => {
+                    const yaml = `name: Deploy to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+  deploy:
+    environment:
+      name: github-pages
+      url: \${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: deploy-pages@v4
+        id: deployment`;
+                    navigator.clipboard.writeText(yaml);
+                    alert('GitHub Actions workflow YAML copied to clipboard!');
+                  }}
+                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-cyan-300 flex items-center gap-1.5 border border-slate-700 transition"
+                >
+                  <Copy className="w-3.5 h-3.5" />
+                  <span>Copy Workflow YAML</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
         {isScheduleOpen && (
           <div className="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
             <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">

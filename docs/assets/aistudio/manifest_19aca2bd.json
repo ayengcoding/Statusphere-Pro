@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Statusphere LCT40 Cell Filter & Mechanical Alerts",
+  "version": "1.2",
+  "content_scripts": [
+    {
+      "matches": ["*://*.analog.com/*"],
+      "css": ["style.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Statusphere LCT40 Cell Filter & Mechanical Alerts",
+  "version": "1.3",
+  "description": "Cell filtering, mechanical waiting alerts, RTJ detection, shift roster, and repair history telemetry for Statusphere.",
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.analog.com/*"
+      ],
+      "css": [
+        "style.css"
+      ],
+      "js": [
+        "links_data.js",
+        "config.js",
+        "audio_hype.js",
+        "history_scanner.js",
+        "ui_components.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "storage"
+  ]
+}
